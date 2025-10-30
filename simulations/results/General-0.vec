@@ -1,0 +1,59 @@
+version 3
+run General-0-20251030-09:44:27-2900
+attr configname General
+attr datetime 20251030-09:44:27
+attr datetimef 20251030-094427
+attr experiment General
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 2900
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/General-0.vec
+config output-scalar-file results/General-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+
+vector 0 Tictoc.pc1 packetLossFraction ETV
+vector 1 Tictoc.pc1 deliveryRatio ETV
+vector 2 Tictoc.router packetLossFraction ETV
+vector 3 Tictoc.router deliveryRatio ETV
+vector 4 Tictoc.pc2 packetLossFraction ETV
+vector 5 Tictoc.pc2 deliveryRatio ETV
+0	4	0.5	0
+0	8	1	0
+0	13	1.5	0
+0	17	2	0
+0	22	2.5	0
+1	4	0.5	0
+1	8	1	0
+1	13	1.5	0
+1	17	2	0
+1	22	2.5	0
+2	5	0.5	0
+2	9	1	0
+2	14	1.5	0
+2	18	2	0
+3	5	0.5	0
+3	9	1	0
+3	14	1.5	0
+3	18	2	0
+4	6	0.5	0
+4	10	1	0
+4	15	1.5	0
+4	19	2	0
+5	6	0.5	0
+5	10	1	0
+5	15	1.5	0
+5	19	2	0
+

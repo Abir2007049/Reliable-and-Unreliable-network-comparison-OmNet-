@@ -1,0 +1,45 @@
+file 14004 1761776533                                           
+version 3
+run LongRun-0-20251030-04:22:13-2056
+attr configname LongRun
+attr datetime 20251030-04:22:13
+attr datetimef 20251030-042213
+attr experiment LongRun
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 2056
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Extended simulation for better statistics"
+config extends Reliable
+config sim-time-limit 100s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.tic.reliable true
+config **.tic.timeout 0.8s
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/LongRun-0.vec
+config output-scalar-file results/LongRun-0.sca
+config result-dir results
+config **.tic.sendInitialMessage true
+
+vector 0 Tictoc.tic packetLossFraction ETV
+vector 1 Tictoc.tic deliveryRatio ETV
+vector 2 Tictoc.toc packetLossFraction ETV
+vector 3 Tictoc.toc deliveryRatio ETV
+0	1155 2560 4 969 0.5 100 200 0 0 0 0
+1	3715 5165 4 969 0.5 100 200 0.85294117647059 1 185.6220808816 172.41360695304
+2	8880 2561 5 970 0.5 100 200 0 0 0 0
+3	11441 2561 5 970 0.5 100 200 0 0 0 0
+

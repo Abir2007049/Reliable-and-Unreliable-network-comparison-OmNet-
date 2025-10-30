@@ -1,0 +1,70 @@
+version 3
+run Unreliable-0-20251030-04:14:30-8296
+attr configname Unreliable
+attr datetime 20251030-04:14:30
+attr datetimef 20251030-041430
+attr experiment Unreliable
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 8296
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Unreliable sender: no retransmissions"
+config extends General
+config **.tic.reliable false
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config **.tic.sendInitialMessage true
+
+par Tictoc.tic.out.channel typename "\"ned.DelayChannel\""
+par Tictoc.tic.out.channel disabled false
+attr mutable ""
+par Tictoc.tic.out.channel delay 0.1s
+attr mutable ""
+attr unit s
+par Tictoc.toc.out.channel typename "\"ned.DelayChannel\""
+par Tictoc.toc.out.channel disabled false
+attr mutable ""
+par Tictoc.toc.out.channel delay 0.1s
+attr mutable ""
+attr unit s
+par Tictoc.tic typename "\"abir49.Txc\""
+par Tictoc.tic sendInitialMessage true
+par Tictoc.tic reliable false
+par Tictoc.tic timeout 1s
+attr unit s
+par Tictoc.tic lossRate 0.2
+par Tictoc.tic recordInterval 0.5s
+attr unit s
+par Tictoc.tic sendInterval 0.5s
+attr unit s
+scalar Tictoc.tic packetsSent 5
+scalar Tictoc.tic "packetsDelivered (ACKs seen)" 4
+scalar Tictoc.tic "packetsLost (dropped at receiver)" 0
+scalar Tictoc.tic retransmissions 0
+par Tictoc.toc typename "\"abir49.Txc\""
+par Tictoc.toc sendInitialMessage false
+par Tictoc.toc reliable false
+par Tictoc.toc timeout 1s
+attr unit s
+par Tictoc.toc lossRate 0.1
+par Tictoc.toc recordInterval 0.5s
+attr unit s
+par Tictoc.toc sendInterval 1s
+attr unit s
+scalar Tictoc.toc packetsSent 0
+scalar Tictoc.toc "packetsDelivered (ACKs seen)" 0
+scalar Tictoc.toc "packetsLost (dropped at receiver)" 0
+scalar Tictoc.toc retransmissions 0
+par Tictoc typename "\"abir49.simulations.Tictoc\""
+

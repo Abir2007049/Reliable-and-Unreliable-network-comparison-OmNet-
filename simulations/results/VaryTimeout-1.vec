@@ -1,0 +1,201 @@
+version 3
+run VaryTimeout-1-20251030-04:22:10-4448
+attr configname VaryTimeout
+attr datetime 20251030-04:22:10
+attr datetimef 20251030-042210
+attr experiment VaryTimeout
+attr inifile omnetpp.ini
+attr iterationvars $timeout=1.0s
+attr iterationvarsd timeout=1.0s
+attr iterationvarsf timeout=1.0s-
+attr measurement $timeout=1.0s
+attr network Tictoc
+attr processid 4448
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 1
+attr seedset 1
+itervar timeout 1.0s
+config description "Test different timeout values"
+config extends Reliable
+config **.tic.timeout 1.0s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.tic.reliable true
+config **.tic.timeout 0.8s
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/VaryTimeout-1.vec
+config output-scalar-file results/VaryTimeout-1.sca
+config result-dir results
+config **.tic.sendInitialMessage true
+
+vector 0 Tictoc.tic packetLossFraction ETV
+vector 1 Tictoc.tic deliveryRatio ETV
+vector 2 Tictoc.toc packetLossFraction ETV
+vector 3 Tictoc.toc deliveryRatio ETV
+0	4	0.5	0
+0	9	1	0
+0	14	1.5	0
+0	19	2	0
+0	23	2.5	0
+0	27	3	0
+0	32	3.5	0
+0	37	4	0
+0	42	4.5	0
+0	47	5	0
+0	52	5.5	0
+0	56	6	0
+0	60	6.5	0
+0	65	7	0
+0	70	7.5	0
+0	75	8	0
+0	80	8.5	0
+0	85	9	0
+0	90	9.5	0
+0	95	10	0
+0	100	10.5	0
+0	105	11	0
+0	110	11.5	0
+0	115	12	0
+0	120	12.5	0
+0	125	13	0
+0	130	13.5	0
+0	135	14	0
+0	140	14.5	0
+0	145	15	0
+0	149	15.5	0
+0	153	16	0
+0	158	16.5	0
+0	163	17	0
+0	168	17.5	0
+0	173	18	0
+0	178	18.5	0
+0	183	19	0
+0	188	19.5	0
+0	193	20	0
+1	4	0.5	1
+1	9	1	1
+1	14	1.5	1
+1	19	2	1
+1	23	2.5	0.8
+1	27	3	0.66666666666667
+1	32	3.5	0.83333333333333
+1	37	4	0.85714285714286
+1	42	4.5	0.875
+1	47	5	0.88888888888889
+1	52	5.5	0.9
+1	56	6	0.81818181818182
+1	60	6.5	0.75
+1	65	7	0.83333333333333
+1	70	7.5	0.84615384615385
+1	75	8	0.85714285714286
+1	80	8.5	0.86666666666667
+1	85	9	0.875
+1	90	9.5	0.88235294117647
+1	95	10	0.88888888888889
+1	100	10.5	0.89473684210526
+1	105	11	0.9
+1	110	11.5	0.9047619047619
+1	115	12	0.90909090909091
+1	120	12.5	0.91304347826087
+1	125	13	0.91666666666667
+1	130	13.5	0.92
+1	135	14	0.92307692307692
+1	140	14.5	0.92592592592593
+1	145	15	0.92857142857143
+1	149	15.5	0.89655172413793
+1	153	16	0.86666666666667
+1	158	16.5	0.9
+1	163	17	0.90322580645161
+1	168	17.5	0.90625
+1	173	18	0.90909090909091
+1	178	18.5	0.91176470588235
+1	183	19	0.91428571428571
+1	188	19.5	0.91666666666667
+1	193	20	0.91891891891892
+2	5	0.5	0
+2	10	1	0
+2	15	1.5	0
+2	20	2	0
+2	24	2.5	0
+2	28	3	0
+2	33	3.5	0
+2	38	4	0
+2	43	4.5	0
+2	48	5	0
+2	53	5.5	0
+2	57	6	0
+2	61	6.5	0
+2	66	7	0
+2	71	7.5	0
+2	76	8	0
+2	81	8.5	0
+2	86	9	0
+2	91	9.5	0
+2	96	10	0
+2	101	10.5	0
+2	106	11	0
+2	111	11.5	0
+2	116	12	0
+2	121	12.5	0
+2	126	13	0
+2	131	13.5	0
+2	136	14	0
+2	141	14.5	0
+2	146	15	0
+2	150	15.5	0
+2	154	16	0
+2	159	16.5	0
+2	164	17	0
+2	169	17.5	0
+2	174	18	0
+2	179	18.5	0
+2	184	19	0
+2	189	19.5	0
+2	194	20	0
+3	5	0.5	0
+3	10	1	0
+3	15	1.5	0
+3	20	2	0
+3	24	2.5	0
+3	28	3	0
+3	33	3.5	0
+3	38	4	0
+3	43	4.5	0
+3	48	5	0
+3	53	5.5	0
+3	57	6	0
+3	61	6.5	0
+3	66	7	0
+3	71	7.5	0
+3	76	8	0
+3	81	8.5	0
+3	86	9	0
+3	91	9.5	0
+3	96	10	0
+3	101	10.5	0
+3	106	11	0
+3	111	11.5	0
+3	116	12	0
+3	121	12.5	0
+3	126	13	0
+3	131	13.5	0
+3	136	14	0
+3	141	14.5	0
+3	146	15	0
+3	150	15.5	0
+3	154	16	0
+3	159	16.5	0
+3	164	17	0
+3	169	17.5	0
+3	174	18	0
+3	179	18.5	0
+3	184	19	0
+3	189	19.5	0
+3	194	20	0
+

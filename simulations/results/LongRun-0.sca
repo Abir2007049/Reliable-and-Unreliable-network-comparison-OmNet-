@@ -1,0 +1,77 @@
+version 3
+run LongRun-0-20251030-04:22:13-2056
+attr configname LongRun
+attr datetime 20251030-04:22:13
+attr datetimef 20251030-042213
+attr experiment LongRun
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 2056
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Extended simulation for better statistics"
+config extends Reliable
+config sim-time-limit 100s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.tic.reliable true
+config **.tic.timeout 0.8s
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/LongRun-0.vec
+config output-scalar-file results/LongRun-0.sca
+config result-dir results
+config **.tic.sendInitialMessage true
+
+par Tictoc.tic.out.channel typename "\"ned.DelayChannel\""
+par Tictoc.tic.out.channel disabled false
+attr mutable ""
+par Tictoc.tic.out.channel delay 0.1s
+attr mutable ""
+attr unit s
+par Tictoc.toc.out.channel typename "\"ned.DelayChannel\""
+par Tictoc.toc.out.channel disabled false
+attr mutable ""
+par Tictoc.toc.out.channel delay 0.1s
+attr mutable ""
+attr unit s
+par Tictoc.tic typename "\"abir49.Txc\""
+par Tictoc.tic sendInitialMessage true
+par Tictoc.tic reliable true
+par Tictoc.tic timeout 0.8s
+attr unit s
+par Tictoc.tic lossRate 0.2
+par Tictoc.tic recordInterval 0.5s
+attr unit s
+par Tictoc.tic sendInterval 0.5s
+attr unit s
+scalar Tictoc.tic packetsSent 186
+scalar Tictoc.tic "packetsDelivered (ACKs seen)" 167
+scalar Tictoc.tic "packetsLost (dropped at receiver)" 0
+scalar Tictoc.tic retransmissions 18
+par Tictoc.toc typename "\"abir49.Txc\""
+par Tictoc.toc sendInitialMessage false
+par Tictoc.toc reliable false
+par Tictoc.toc timeout 1s
+attr unit s
+par Tictoc.toc lossRate 0.1
+par Tictoc.toc recordInterval 0.5s
+attr unit s
+par Tictoc.toc sendInterval 1s
+attr unit s
+scalar Tictoc.toc packetsSent 0
+scalar Tictoc.toc "packetsDelivered (ACKs seen)" 0
+scalar Tictoc.toc "packetsLost (dropped at receiver)" 18
+scalar Tictoc.toc retransmissions 0
+par Tictoc typename "\"abir49.simulations.Tictoc\""
+

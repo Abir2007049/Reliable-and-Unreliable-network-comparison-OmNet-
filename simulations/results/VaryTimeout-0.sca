@@ -1,0 +1,105 @@
+version 3
+run VaryTimeout-0-20251030-09:47:28-7548
+attr configname VaryTimeout
+attr datetime 20251030-09:47:28
+attr datetimef 20251030-094728
+attr experiment VaryTimeout
+attr inifile omnetpp.ini
+attr iterationvars $timeout=0.5s
+attr iterationvarsd timeout=0.5s
+attr iterationvarsf timeout=0.5s-
+attr measurement $timeout=0.5s
+attr network Tictoc
+attr processid 7548
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+itervar timeout 0.5s
+config description "Test different timeout values"
+config extends Reliable
+config **.pc1.timeout 0.5s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.pc1.reliable true
+config **.pc2.reliable true
+config **.pc1.timeout 0.8s
+config **.pc2.lossRate 0.2
+config **.pc1.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/VaryTimeout-0.vec
+config output-scalar-file results/VaryTimeout-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+
+par Tictoc.pc1.out[0].channel typename "\"ned.DelayChannel\""
+par Tictoc.pc1.out[0].channel disabled false
+attr mutable ""
+par Tictoc.pc1.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par Tictoc.router.out[0].channel typename "\"ned.DelayChannel\""
+par Tictoc.router.out[0].channel disabled false
+attr mutable ""
+par Tictoc.router.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par Tictoc.router.out[1].channel typename "\"ned.DelayChannel\""
+par Tictoc.router.out[1].channel disabled false
+attr mutable ""
+par Tictoc.router.out[1].channel delay 0.05s
+attr mutable ""
+attr unit s
+par Tictoc.pc2.out[0].channel typename "\"ned.DelayChannel\""
+par Tictoc.pc2.out[0].channel disabled false
+attr mutable ""
+par Tictoc.pc2.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par Tictoc.pc1 typename "\"abir49.Txc\""
+par Tictoc.pc1 sendInitialMessage true
+par Tictoc.pc1 reliable true
+par Tictoc.pc1 timeout 0.5s
+attr unit s
+par Tictoc.pc1 lossRate 0.1
+par Tictoc.pc1 recordInterval 0.5s
+attr unit s
+par Tictoc.pc1 sendInterval 0.5s
+attr unit s
+scalar Tictoc.pc1 packetsSent 11
+scalar Tictoc.pc1 "packetsDelivered (ACKs seen)" 10
+scalar Tictoc.pc1 "packetsLost (dropped at receiver)" 0
+scalar Tictoc.pc1 retransmissions 0
+par Tictoc.router typename "\"abir49.Txc\""
+par Tictoc.router sendInitialMessage false
+par Tictoc.router reliable false
+par Tictoc.router timeout 1s
+attr unit s
+par Tictoc.router lossRate 0.1
+par Tictoc.router recordInterval 0.5s
+attr unit s
+par Tictoc.router sendInterval 1s
+attr unit s
+scalar Tictoc.router packetsSent 0
+scalar Tictoc.router "packetsDelivered (ACKs seen)" 0
+scalar Tictoc.router "packetsLost (dropped at receiver)" 0
+scalar Tictoc.router retransmissions 0
+par Tictoc.pc2 typename "\"abir49.Txc\""
+par Tictoc.pc2 sendInitialMessage false
+par Tictoc.pc2 reliable true
+par Tictoc.pc2 timeout 1s
+attr unit s
+par Tictoc.pc2 lossRate 0.2
+par Tictoc.pc2 recordInterval 0.5s
+attr unit s
+par Tictoc.pc2 sendInterval 1s
+attr unit s
+scalar Tictoc.pc2 packetsSent 0
+scalar Tictoc.pc2 "packetsDelivered (ACKs seen)" 0
+scalar Tictoc.pc2 "packetsLost (dropped at receiver)" 0
+scalar Tictoc.pc2 retransmissions 0
+par Tictoc typename "\"abir49.simulations.Tictoc\""
+

@@ -1,0 +1,51 @@
+file 2002 1761796109                                            
+version 3
+run VaryTimeout-0-20251030-09:47:28-7548
+attr configname VaryTimeout
+attr datetime 20251030-09:47:28
+attr datetimef 20251030-094728
+attr experiment VaryTimeout
+attr inifile omnetpp.ini
+attr iterationvars $timeout=0.5s
+attr iterationvarsd timeout=0.5s
+attr iterationvarsf timeout=0.5s-
+attr measurement $timeout=0.5s
+attr network Tictoc
+attr processid 7548
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+itervar timeout 0.5s
+config description "Test different timeout values"
+config extends Reliable
+config **.pc1.timeout 0.5s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.pc1.reliable true
+config **.pc2.reliable true
+config **.pc1.timeout 0.8s
+config **.pc2.lossRate 0.2
+config **.pc1.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/VaryTimeout-0.vec
+config output-scalar-file results/VaryTimeout-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+
+vector 0 Tictoc.pc1 packetLossFraction ETV
+vector 1 Tictoc.pc1 deliveryRatio ETV
+vector 2 Tictoc.router packetLossFraction ETV
+vector 3 Tictoc.router deliveryRatio ETV
+vector 4 Tictoc.pc2 packetLossFraction ETV
+vector 5 Tictoc.pc2 deliveryRatio ETV
+0	1346 109 6 78 0.5 5 10 0 0 0 0
+1	1455 109 6 78 0.5 5 10 1 1 10 10
+2	1564 109 7 79 0.5 5 10 0 0 0 0
+3	1673 109 7 79 0.5 5 10 0 0 0 0
+4	1782 109 8 80 0.5 5 10 0 0 0 0
+5	1891 109 8 80 0.5 5 10 0 0 0 0
+

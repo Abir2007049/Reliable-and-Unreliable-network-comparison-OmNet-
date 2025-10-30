@@ -1,0 +1,68 @@
+file 3828 1761807863                                            
+version 3
+run Unreliable-0-20251030-13:03:32-248
+attr configname Unreliable
+attr datetime 20251030-13:03:32
+attr datetimef 20251030-130332
+attr experiment Unreliable
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network ReliableNetwork
+attr processid 248
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Unreliable sender: no retransmissions"
+config extends General
+config **.pc1.reliable false
+config **.pc2.reliable false
+config **.pc2.lossRate 0.2
+config **.pc1.sendInterval 0.5s
+config **.pc1.verbose true
+config **.pc2.verbose true
+config network ReliableNetwork
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/Unreliable-0.vec
+config output-scalar-file results/Unreliable-0.sca
+config result-dir results
+config **.router.isDHCPServer true
+config **.router.dhcpPoolStart 10
+config **.router.dhcpPoolEnd 50
+config **.pc*.isDHCPServer false
+config **.pc*.ipAddress "\"\""
+config **.pc1.sendInitialMessage true
+config **.pc2.sendInitialMessage false
+config **.pc3.sendInitialMessage false
+config **.pc4.sendInitialMessage false
+config **.pc3.reliable false
+config **.pc4.reliable false
+config **.pc3.verbose false
+config **.pc4.verbose false
+
+vector 0 ReliableNetwork.pc1 packetLossFraction ETV
+vector 1 ReliableNetwork.pc1 deliveryRatio ETV
+vector 2 ReliableNetwork.router packetLossFraction ETV
+vector 3 ReliableNetwork.router deliveryRatio ETV
+vector 4 ReliableNetwork.pc2 packetLossFraction ETV
+vector 5 ReliableNetwork.pc2 deliveryRatio ETV
+vector 6 ReliableNetwork.pc3 packetLossFraction ETV
+vector 7 ReliableNetwork.pc3 deliveryRatio ETV
+vector 8 ReliableNetwork.pc4 packetLossFraction ETV
+vector 9 ReliableNetwork.pc4 deliveryRatio ETV
+0	1876 195 20 148 0.5 8.5 17 0 0 0 0
+1	2071 195 20 148 0.5 8.5 17 0 0 0 0
+2	2266 195 21 149 0.5 8.5 17 0 0 0 0
+3	2461 195 21 149 0.5 8.5 17 0 0 0 0
+4	2656 195 22 150 0.5 8.5 17 0 0 0 0
+5	2851 195 22 150 0.5 8.5 17 0 0 0 0
+6	3046 195 23 151 0.5 8.5 17 0 0 0 0
+7	3241 195 23 151 0.5 8.5 17 0 0 0 0
+8	3436 195 24 152 0.5 8.5 17 0 0 0 0
+9	3631 195 24 152 0.5 8.5 17 0 0 0 0
+

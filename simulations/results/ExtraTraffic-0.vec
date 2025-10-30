@@ -1,0 +1,171 @@
+version 3
+run ExtraTraffic-0-20251030-12:32:55-4008
+attr configname ExtraTraffic
+attr datetime 20251030-12:32:55
+attr datetimef 20251030-123255
+attr experiment ExtraTraffic
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network ReliableNetwork
+attr processid 4008
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Reliable baseline with pc3 generating additional traffic (isolated pair via router ports 2<->3)"
+config extends Reliable
+config **.pc3.sendInitialMessage true
+config **.pc3.reliable false
+config **.pc3.sendInterval 0.8s
+config **.pc3.verbose true
+config **.pc4.reliable false
+config **.pc4.verbose true
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.pc1.reliable true
+config **.pc2.reliable true
+config **.pc1.timeout 0.8s
+config **.pc1.sendInterval 0.5s
+config **.pc2.lossRate 0.2
+config **.pc2.ackLossRate 0.2
+config **.pc1.verbose true
+config **.pc2.verbose true
+config network ReliableNetwork
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/ExtraTraffic-0.vec
+config output-scalar-file results/ExtraTraffic-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+config **.pc2.sendInitialMessage false
+config **.pc3.sendInitialMessage false
+config **.pc4.sendInitialMessage false
+config **.pc3.reliable false
+config **.pc4.reliable false
+config **.pc3.verbose false
+config **.pc4.verbose false
+
+vector 0 ReliableNetwork.pc1 rtt ETV
+vector 1 ReliableNetwork.pc1 packetLossFraction ETV
+vector 2 ReliableNetwork.pc1 deliveryRatio ETV
+vector 3 ReliableNetwork.router packetLossFraction ETV
+vector 4 ReliableNetwork.router deliveryRatio ETV
+vector 5 ReliableNetwork.pc2 packetLossFraction ETV
+vector 6 ReliableNetwork.pc2 deliveryRatio ETV
+vector 7 ReliableNetwork.pc3 packetLossFraction ETV
+vector 8 ReliableNetwork.pc3 deliveryRatio ETV
+vector 9 ReliableNetwork.pc4 packetLossFraction ETV
+vector 10 ReliableNetwork.pc4 deliveryRatio ETV
+0	8	0.2	0.2
+0	18	0.7	0.2
+0	31	1.2	0.2
+0	44	1.7	0.2
+0	54	2.2	0.2
+0	85	3.5	0.2
+0	98	4.2	0.2
+0	108	4.7	0.2
+1	9	0.5	0
+1	22	1	0
+1	32	1.5	0
+1	45	2	0
+1	57	2.5	0
+1	66	3	0
+1	79	3.5	0
+1	87	4	0
+1	99	4.5	0
+1	112	5	0
+2	9	0.5	1
+2	22	1	1
+2	32	1.5	1
+2	45	2	1
+2	57	2.5	1
+2	66	3	0.83333333333333
+2	79	3.5	0.71428571428571
+2	87	4	0.85714285714286
+2	99	4.5	0.875
+2	112	5	0.88888888888889
+3	10	0.5	0
+3	23	1	0
+3	33	1.5	0
+3	46	2	0
+3	58	2.5	0
+3	67	3	0
+3	80	3.5	0
+3	88	4	0
+3	100	4.5	0
+3	113	5	0
+4	10	0.5	0
+4	23	1	0
+4	33	1.5	0
+4	46	2	0
+4	58	2.5	0
+4	67	3	0
+4	80	3.5	0
+4	88	4	0
+4	100	4.5	0
+4	113	5	0
+5	11	0.5	0
+5	24	1	0
+5	34	1.5	0
+5	47	2	0
+5	59	2.5	0
+5	68	3	0
+5	81	3.5	0
+5	89	4	0
+5	101	4.5	0
+5	114	5	0
+6	11	0.5	0
+6	24	1	0
+6	34	1.5	0
+6	47	2	0
+6	59	2.5	0
+6	68	3	0
+6	81	3.5	0
+6	89	4	0
+6	101	4.5	0
+6	114	5	0
+7	12	0.5	0
+7	25	1	0
+7	35	1.5	0
+7	48	2	0
+7	60	2.5	0
+7	69	3	0
+7	82	3.5	0
+7	90	4	0
+7	102	4.5	0
+7	115	5	0
+8	12	0.5	0
+8	25	1	0
+8	35	1.5	0
+8	48	2	0
+8	60	2.5	0
+8	69	3	0
+8	82	3.5	0
+8	90	4	0
+8	102	4.5	0
+8	115	5	0
+9	13	0.5	0
+9	26	1	0
+9	36	1.5	0
+9	49	2	0
+9	61	2.5	0
+9	70	3	0
+9	83	3.5	0
+9	91	4	0
+9	103	4.5	0
+9	116	5	0
+10	13	0.5	0
+10	26	1	0
+10	36	1.5	0
+10	49	2	0
+10	61	2.5	0
+10	70	3	0
+10	83	3.5	0
+10	91	4	0
+10	103	4.5	0
+10	116	5	0
+

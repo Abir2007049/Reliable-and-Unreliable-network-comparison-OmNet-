@@ -1,0 +1,41 @@
+file 3240 1761776109                                            
+version 3
+run Reliable-0-20251030-04:15:09-11920
+attr configname Reliable
+attr datetime 20251030-04:15:09
+attr datetimef 20251030-041509
+attr experiment Reliable
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 11920
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.tic.reliable true
+config **.tic.timeout 0.8s
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config output-vector-file results/vectors.vec
+config output-scalar-file results/scalars.sca
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config **.tic.sendInitialMessage true
+
+vector 0 Tictoc.tic packetLossFraction ETV
+vector 1 Tictoc.tic deliveryRatio ETV
+vector 2 Tictoc.toc packetLossFraction ETV
+vector 3 Tictoc.toc deliveryRatio ETV
+0	1012 479 4 191 0.5 20 40 0 0 0 0
+1	1491 787 4 191 0.5 20 40 0.85294117647059 1 38.110939689021 36.393676274803
+2	2278 480 5 192 0.5 20 40 0 0 0 0
+3	2758 480 5 192 0.5 20 40 0 0 0 0
+

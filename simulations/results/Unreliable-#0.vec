@@ -1,0 +1,49 @@
+version 3
+run Unreliable-0-20251030-04:14:30-8296
+attr configname Unreliable
+attr datetime 20251030-04:14:30
+attr datetimef 20251030-041430
+attr experiment Unreliable
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 8296
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Unreliable sender: no retransmissions"
+config extends General
+config **.tic.reliable false
+config **.tic.lossRate 0.2
+config **.tic.sendInterval 0.5s
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config **.tic.sendInitialMessage true
+
+vector 0 Tictoc.tic packetLossFraction ETV
+vector 1 Tictoc.tic deliveryRatio ETV
+vector 2 Tictoc.toc packetLossFraction ETV
+vector 3 Tictoc.toc deliveryRatio ETV
+0	4	0.5	0
+0	9	1	0
+0	14	1.5	0
+0	19	2	0
+1	4	0.5	1
+1	9	1	1
+1	14	1.5	1
+1	19	2	1
+2	5	0.5	0
+2	10	1	0
+2	15	1.5	0
+2	20	2	0
+3	5	0.5	0
+3	10	1	0
+3	15	1.5	0
+3	20	2	0
+

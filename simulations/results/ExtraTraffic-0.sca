@@ -1,0 +1,197 @@
+version 3
+run ExtraTraffic-0-20251030-12:32:55-4008
+attr configname ExtraTraffic
+attr datetime 20251030-12:32:55
+attr datetimef 20251030-123255
+attr experiment ExtraTraffic
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network ReliableNetwork
+attr processid 4008
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Reliable baseline with pc3 generating additional traffic (isolated pair via router ports 2<->3)"
+config extends Reliable
+config **.pc3.sendInitialMessage true
+config **.pc3.reliable false
+config **.pc3.sendInterval 0.8s
+config **.pc3.verbose true
+config **.pc4.reliable false
+config **.pc4.verbose true
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.pc1.reliable true
+config **.pc2.reliable true
+config **.pc1.timeout 0.8s
+config **.pc1.sendInterval 0.5s
+config **.pc2.lossRate 0.2
+config **.pc2.ackLossRate 0.2
+config **.pc1.verbose true
+config **.pc2.verbose true
+config network ReliableNetwork
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/ExtraTraffic-0.vec
+config output-scalar-file results/ExtraTraffic-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+config **.pc2.sendInitialMessage false
+config **.pc3.sendInitialMessage false
+config **.pc4.sendInitialMessage false
+config **.pc3.reliable false
+config **.pc4.reliable false
+config **.pc3.verbose false
+config **.pc4.verbose false
+
+par ReliableNetwork.pc1.out[0].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.pc1.out[0].channel disabled false
+attr mutable ""
+par ReliableNetwork.pc1.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.router.out[0].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.router.out[0].channel disabled false
+attr mutable ""
+par ReliableNetwork.router.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.router.out[1].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.router.out[1].channel disabled false
+attr mutable ""
+par ReliableNetwork.router.out[1].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.pc2.out[0].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.pc2.out[0].channel disabled false
+attr mutable ""
+par ReliableNetwork.pc2.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.router.out[2].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.router.out[2].channel disabled false
+attr mutable ""
+par ReliableNetwork.router.out[2].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.pc3.out[0].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.pc3.out[0].channel disabled false
+attr mutable ""
+par ReliableNetwork.pc3.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.router.out[3].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.router.out[3].channel disabled false
+attr mutable ""
+par ReliableNetwork.router.out[3].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.pc4.out[0].channel typename "\"ned.DelayChannel\""
+par ReliableNetwork.pc4.out[0].channel disabled false
+attr mutable ""
+par ReliableNetwork.pc4.out[0].channel delay 0.05s
+attr mutable ""
+attr unit s
+par ReliableNetwork.pc1 typename "\"abir49.Txc\""
+par ReliableNetwork.pc1 sendInitialMessage true
+par ReliableNetwork.pc1 reliable true
+par ReliableNetwork.pc1 timeout 0.8s
+attr unit s
+par ReliableNetwork.pc1 lossRate 0.1
+par ReliableNetwork.pc1 ackLossRate 0
+par ReliableNetwork.pc1 recordInterval 0.5s
+attr unit s
+par ReliableNetwork.pc1 sendInterval 0.5s
+attr unit s
+par ReliableNetwork.pc1 verbose true
+scalar ReliableNetwork.pc1 packetsSent 10
+scalar ReliableNetwork.pc1 "packetsDelivered (ACKs seen)" 8
+scalar ReliableNetwork.pc1 "packetsLost (dropped at receiver)" 0
+scalar ReliableNetwork.pc1 retransmissions 1
+scalar ReliableNetwork.pc1 "ackDrops (dropped at receiver)" 0
+scalar ReliableNetwork.pc1 deliveryRatePercent 80
+scalar ReliableNetwork.pc1 throughputPktsPerSec 1.5686274509804
+scalar ReliableNetwork.pc1 rttCount 8
+scalar ReliableNetwork.pc1 rttMean 0.2
+scalar ReliableNetwork.pc1 rttMin 0.2
+scalar ReliableNetwork.pc1 rttMax 0.2
+par ReliableNetwork.router typename "\"abir49.Txc\""
+par ReliableNetwork.router sendInitialMessage false
+par ReliableNetwork.router reliable false
+par ReliableNetwork.router timeout 1s
+attr unit s
+par ReliableNetwork.router lossRate 0.1
+par ReliableNetwork.router ackLossRate 0
+par ReliableNetwork.router recordInterval 0.5s
+attr unit s
+par ReliableNetwork.router sendInterval 1s
+attr unit s
+par ReliableNetwork.router verbose true
+scalar ReliableNetwork.router packetsSent 0
+scalar ReliableNetwork.router "packetsDelivered (ACKs seen)" 0
+scalar ReliableNetwork.router "packetsLost (dropped at receiver)" 0
+scalar ReliableNetwork.router retransmissions 0
+scalar ReliableNetwork.router "ackDrops (dropped at receiver)" 0
+scalar ReliableNetwork.router throughputPktsPerSec 0
+par ReliableNetwork.pc2 typename "\"abir49.Txc\""
+par ReliableNetwork.pc2 sendInitialMessage false
+par ReliableNetwork.pc2 reliable true
+par ReliableNetwork.pc2 timeout 1s
+attr unit s
+par ReliableNetwork.pc2 lossRate 0.2
+par ReliableNetwork.pc2 ackLossRate 0.2
+par ReliableNetwork.pc2 recordInterval 0.5s
+attr unit s
+par ReliableNetwork.pc2 sendInterval 1s
+attr unit s
+par ReliableNetwork.pc2 verbose true
+scalar ReliableNetwork.pc2 packetsSent 0
+scalar ReliableNetwork.pc2 "packetsDelivered (ACKs seen)" 0
+scalar ReliableNetwork.pc2 "packetsLost (dropped at receiver)" 0
+scalar ReliableNetwork.pc2 retransmissions 0
+scalar ReliableNetwork.pc2 "ackDrops (dropped at receiver)" 1
+scalar ReliableNetwork.pc2 throughputPktsPerSec 0
+par ReliableNetwork.pc3 typename "\"abir49.Txc\""
+par ReliableNetwork.pc3 sendInitialMessage true
+par ReliableNetwork.pc3 reliable false
+par ReliableNetwork.pc3 timeout 1s
+attr unit s
+par ReliableNetwork.pc3 lossRate 0.1
+par ReliableNetwork.pc3 ackLossRate 0
+par ReliableNetwork.pc3 recordInterval 0.5s
+attr unit s
+par ReliableNetwork.pc3 sendInterval 0.8s
+attr unit s
+par ReliableNetwork.pc3 verbose true
+scalar ReliableNetwork.pc3 packetsSent 7
+scalar ReliableNetwork.pc3 "packetsDelivered (ACKs seen)" 0
+scalar ReliableNetwork.pc3 "packetsLost (dropped at receiver)" 0
+scalar ReliableNetwork.pc3 retransmissions 0
+scalar ReliableNetwork.pc3 "ackDrops (dropped at receiver)" 0
+scalar ReliableNetwork.pc3 deliveryRatePercent 0
+scalar ReliableNetwork.pc3 throughputPktsPerSec 0
+par ReliableNetwork.pc4 typename "\"abir49.Txc\""
+par ReliableNetwork.pc4 sendInitialMessage false
+par ReliableNetwork.pc4 reliable false
+par ReliableNetwork.pc4 timeout 1s
+attr unit s
+par ReliableNetwork.pc4 lossRate 0.1
+par ReliableNetwork.pc4 ackLossRate 0
+par ReliableNetwork.pc4 recordInterval 0.5s
+attr unit s
+par ReliableNetwork.pc4 sendInterval 1s
+attr unit s
+par ReliableNetwork.pc4 verbose true
+scalar ReliableNetwork.pc4 packetsSent 0
+scalar ReliableNetwork.pc4 "packetsDelivered (ACKs seen)" 0
+scalar ReliableNetwork.pc4 "packetsLost (dropped at receiver)" 0
+scalar ReliableNetwork.pc4 retransmissions 0
+scalar ReliableNetwork.pc4 "ackDrops (dropped at receiver)" 0
+scalar ReliableNetwork.pc4 throughputPktsPerSec 0
+par ReliableNetwork typename "\"abir49.simulations.ReliableNetwork\""
+

@@ -1,0 +1,71 @@
+file 3375 1761798553                                            
+version 3
+run HighLoss-0-20251030-10:28:07-12452
+attr configname HighLoss
+attr datetime 20251030-10:28:07
+attr datetimef 20251030-102807
+attr experiment HighLoss
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network Tictoc
+attr processid 12452
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Reliable mode with 50% packet loss"
+config extends Reliable
+config **.pc1.lossRate 0.5
+config **.pc1.timeout 1.0s
+config description "Reliable sender: ACK-based retransmissions"
+config extends General
+config **.pc1.reliable true
+config **.pc2.reliable true
+config **.pc1.timeout 0.8s
+config **.pc1.sendInterval 0.5s
+config **.pc2.lossRate 0.2
+config **.pc2.ackLossRate 0.2
+config **.pc1.verbose true
+config **.pc2.verbose true
+config network Tictoc
+config cpu-time-limit 60s
+config sim-time-limit 20s
+config output-vector-file results/HighLoss-0.vec
+config output-scalar-file results/HighLoss-0.sca
+config result-dir results
+config **.pc1.sendInitialMessage true
+config **.pc2.sendInitialMessage false
+config **.pc3.sendInitialMessage false
+config **.pc4.sendInitialMessage false
+config **.pc3.reliable false
+config **.pc4.reliable false
+config **.pc3.verbose false
+config **.pc4.verbose false
+
+vector 0 Tictoc.pc1 rtt ETV
+vector 1 Tictoc.pc1 packetLossFraction ETV
+vector 2 Tictoc.pc1 deliveryRatio ETV
+vector 3 Tictoc.router packetLossFraction ETV
+vector 4 Tictoc.router deliveryRatio ETV
+vector 5 Tictoc.pc2 packetLossFraction ETV
+vector 6 Tictoc.pc2 deliveryRatio ETV
+vector 7 Tictoc.pc3 packetLossFraction ETV
+vector 8 Tictoc.pc3 deliveryRatio ETV
+vector 9 Tictoc.pc4 packetLossFraction ETV
+vector 10 Tictoc.pc4 deliveryRatio ETV
+0	1822 156 5 120 0.2 6.2 11 0.2 0.2 2.2 0.44
+1	1978 133 6 111 0.5 6 12 0 0 0 0
+2	2111 184 6 111 0.5 6 12 0.77777777777778 1 11.350757575758 10.797133009387
+3	2295 133 7 112 0.5 6 12 0 0 0 0
+4	2428 133 7 112 0.5 6 12 0 0 0 0
+5	2561 133 8 113 0.5 6 12 0 0 0 0
+6	2694 133 8 113 0.5 6 12 0 0 0 0
+7	2827 133 9 114 0.5 6 12 0 0 0 0
+8	2960 133 9 114 0.5 6 12 0 0 0 0
+9	3093 134 10 115 0.5 6 12 0 0 0 0
+10	3227 146 10 115 0.5 6 12 0 0 0 0
+
